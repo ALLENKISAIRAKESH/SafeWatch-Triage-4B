@@ -1,0 +1,13 @@
+{
+  "id": "string: unique stable record id",
+  "source_type": "enum: synthetic_seed_example | deidentified_real_report | public_dataset_adaptation",
+  "prompt": "string: incident narrative plus task instruction",
+  "completion": "string: JSON-serialized target output",
+  "labels": {
+    "category": "controlled taxonomy value",
+    "severity": "critical | high | medium | low | unknown",
+    "urgency": "emergency_response_protocol | immediate_human_verification | prompt_review | routine_review | human_context_check",
+    "evidence_needed": "array of evidence fields; never invent evidence",
+    "human_review_required": "boolean; true for this project"
+  }
+}

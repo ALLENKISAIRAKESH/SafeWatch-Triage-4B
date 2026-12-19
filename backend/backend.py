@@ -462,6 +462,22 @@ def get_metrics():
     return jsonify(live_metrics)
 
 
+@app.post('/api/v1/triage')
+def triage_incident():
+    data = request.get_json(silent=True) or {}
+    report = data.get('report', '')
+    if not isinstance(report, str) or not report.strip():
+        return jsonify({'error': 'missing_report'}), 400
+
+    from safewatch_intelligence.triage_service import SafeWatchTriageService
+
+    service = SafeWatchTriageService()
+    result = service.triage(report)
+    actor = data.get('actor', 'Operator')
+    log_audit(actor, f"Triaged Incident ({result['category']}/{result['severity']})", 'SafeWatch Intelligence')
+    return jsonify(result), 200
+
+
 
 @app.route('/stream')
 def stream():

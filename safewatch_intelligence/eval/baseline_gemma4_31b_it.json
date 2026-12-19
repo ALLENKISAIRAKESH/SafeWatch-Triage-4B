@@ -1,0 +1,17 @@
+{
+  "dataset_label": "synthetic-only (scenario-grouped frozen test)",
+  "num_examples": 38,
+  "json_validity_rate": 0.0,
+  "schema_validity_rate": 0.0,
+  "human_review_enforcement_rate": 0.0,
+  "category_macro_f1": 0.0,
+  "severity_macro_f1": 0.0,
+  "urgency_macro_f1": 0.0,
+  "abstention_f1": 0.0,
+  "evidence_token_precision": 0.0,
+  "evidence_token_recall": 0.0,
+  "mean_latency_ms": 3283.84,
+  "p95_latency_ms": 4950.83,
+  "mode": "adaption",
+  "model": "gemma-4-31b-it"
+}

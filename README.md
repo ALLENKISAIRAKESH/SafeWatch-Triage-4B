@@ -16,6 +16,19 @@
 
 ---
 
+## SafeWatch Triage-4B (Adaptive Intelligence Challenge — Build, Customize & Release Your Model)
+
+[`safewatch_intelligence/`](safewatch_intelligence/README.md) adds a customized open-weight language model (`Qwen/Qwen3.5-4B` LoRA via Adaption AutoScientist) that converts unstructured workplace and facility safety incident reports into a **schema-validated JSON triage record** (`category`, `severity`, `urgency`, `evidence_needed`, `human_review_required: true`), with explicit **abstention** (`insufficient_information` / `unverified_event`) when evidence is incomplete.
+
+- **Controlled Taxonomy & Validator:** 19 safety categories + strict JSON schema enforcement ([`safewatch_intelligence/schema.py`](safewatch_intelligence/schema.py))
+- **Scenario-Grouped Splits (0 Leakage):** `train.jsonl` (77 rows), `val.jsonl` (19 rows), `test_frozen.jsonl` (38 rows) — all synthetic-only
+- **Adaption Dataset Adaptation:** `3725eb49-2eb4-4ac9-a63a-d9bfbb1bb2db` — Grade **A**, completion quality `+6.2%` (`9.09` → `9.65`)
+- **Adaption AutoScientist SFT:** `9e90377a-5f97-4e8b-a5c6-12d8f5115daa` on `Qwen/Qwen3.5-4B` (`+1,000` domain-augmented rows, LoRA `r=16, alpha=32, 4 epochs`), `best_win_rate: 0.3689`
+- **Backend Endpoint:** `POST /api/v1/triage` in [`backend/backend.py`](backend/backend.py) with conservative abstention fallback
+- **Release Artifacts:** [`safewatch_intelligence/release/`](safewatch_intelligence/release/) (Hugging Face model card, Kaggle dataset metadata & notebook, social & submission copy)
+
+---
+
 ## Overview
 
 SafeWatch is a full-stack Security Operations Center (SOC) platform designed for mission-critical environments — industrial facilities, corporate campuses, and perimeter security. It integrates browser-side TensorFlow.js inference (COCO-SSD) and server-side YOLOv8 computer vision into a single unified dashboard, with real-time WebSocket synchronization across all connected operators.

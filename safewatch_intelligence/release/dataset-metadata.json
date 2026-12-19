@@ -1,0 +1,16 @@
+{
+  "title": "SafeWatch Triage-4B — Abstention-First Safety Incident Dataset",
+  "id": "allenkisairakesh/safewatch-intelligence-triage",
+  "licenses": [
+    {
+      "name": "MIT"
+    }
+  ],
+  "keywords": [
+    "safety",
+    "incident triage",
+    "structured json",
+    "nlp",
+    "human-in-the-loop"
+  ]
+}
